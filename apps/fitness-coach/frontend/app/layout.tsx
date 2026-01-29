@@ -1,5 +1,18 @@
 import type { Metadata } from 'next';
+import { Inter, Space_Mono } from 'next/font/google';
 import './globals.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-space-mono',
+});
 
 export const metadata: Metadata = {
   title: 'FitCoach AI - Your Personal Fitness Coach',
@@ -13,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={`${inter.variable} ${spaceMono.variable} font-sans`}>{children}</body>
     </html>
   );
 }
