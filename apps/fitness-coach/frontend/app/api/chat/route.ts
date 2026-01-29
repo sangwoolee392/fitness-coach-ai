@@ -43,10 +43,15 @@ export async function POST(request: NextRequest) {
 
     const data = await response.json();
 
+    // n8n이 배열로 응답할 수 있음
+    const responseText = Array.isArray(data) 
+      ? data[0]?.response 
+      : data.response;
+
     // Return the response from n8n
     return NextResponse.json({
       success: true,
-      response: data.response || data.message || 'Response received',
+      response: responseText || data.message || 'Response received',
       timestamp: new Date().toISOString(),
     });
   } catch (error) {

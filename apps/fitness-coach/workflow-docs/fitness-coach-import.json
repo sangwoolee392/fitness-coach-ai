@@ -16,16 +16,18 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "openAiApi",
-        "resource": "chat",
-        "operation": "create",
-        "modelId": "gpt-4",
+        "resource": "text",
+        "operation": "message",
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
         "messages": {
           "values": [
             {
               "role": "system",
-              "content": "You are an expert fitness coach and nutritionist. Create personalized workout plans, provide nutrition advice, explain proper exercise form, and help users track their progress. Always ask about fitness level, goals, and any limitations. Keep responses encouraging, specific, and actionable (200-400 words). Prioritize safety and proper form."
+              "content": "You are a professional fitness coach and nutrition expert. Provide personalized workout plans, exercise guidance, nutrition advice, and motivation. Keep responses concise, encouraging, and actionable. Focus on safety and proper form."
             },
             {
               "role": "user",
@@ -36,38 +38,23 @@
         "options": {
           "temperature": 0.7,
           "maxTokens": 500
-        }
+        },
+        "simplifyOutput": true
       },
       "id": "openai-fitness-001",
       "name": "OpenAI Chat",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.5,
       "position": [460, 300]
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ {\n  \"success\": true,\n  \"response\": $json.message.content,\n  \"timestamp\": $now\n} }}",
-        "options": {
-          "responseCode": 200,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "name": "Access-Control-Allow-Origin",
-                "value": "*"
-              }
-            ]
-          }
-        }
+        "options": {}
       },
       "id": "respond-fitness-001",
       "name": "Respond to Webhook",
       "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1,
+      "typeVersion": 1.1,
       "position": [680, 300]
     }
   ],
